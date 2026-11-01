@@ -89,7 +89,8 @@ data class ExampleObject(
         }
     }
 }
-
+```
+```kotlin
 data class Example(
     val abc: Int,
     val obj: ExampleObject,
@@ -106,7 +107,7 @@ data class Example(
 
 ##### Java
 ```java
-public record class ExampleObject(
+public record ExampleObject(
     List<Integer> exampleArray,
     String otherField
 ) {
@@ -116,7 +117,7 @@ public record class ExampleObject(
 }
 ```
 ```java
-public record class Example(
+public record Example(
     int abc,
     ExampleObject obj,
     Map<String, String> map
