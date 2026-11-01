@@ -1,15 +1,13 @@
 `net.typho:data_util` is an abstraction layer and library for reading and writing various data formats. 
 
-# Basics
-
 The library revolves around five main interfaces:
 
-## `SerializedData`
+# `SerializedData`
 
 Contains raw serialized data, and can be created from a `String`, `byte[]`, `Path`, or `InputStream`. The purpose is to avoid excess boxing of data.
 For example, if you're reading the text of a file then giving it to a byte format like NBT or Packet, the string will be converted to a byte array when a raw byte array could have been read directly from the file.
 
-## `DataFormat<V>`
+# `DataFormat<V>`
 
 It's exactly what it sounds like. It contains methods for converting between `SerializedData` and `V` (the parsed data), as well as creating `ValueInput` and `ValueOutput` instances for `V`.
 
@@ -21,11 +19,11 @@ There are 6 builtin implementations:
 - NBT<`Map<String, @Nullable Object>`>
 - Packets<`byte[]`> (since reading instructions aren't written and depends on both ends having the same codec, the "parsed" object is just a byte array)
 
-## `ValueInput` and `ValueOutput`
+# `ValueInput` and `ValueOutput`
 
 Contains methods for reading and writing (respectively) data such as numbers, strings, lists, maps, and optionals.
 
-### Collections
+## Collections
 
 There are two types of lists/maps:
 - Dynamic means the size/keys are set by the value. This is used by list/map fields.
@@ -34,7 +32,7 @@ This only affects the written value for packets, all other formats write size/ke
 
 Note that all methods in these classes can only be called once per instance, except for static maps which can be called repeatedly (invocation order does matter for packets). This is used for version values.
 
-### Value Types
+## Value Types
 
 Some implementations such as json and nbt that serialize value types have extra functionality. `ValueInput.valueType` is an enum with the entries `NULL`, `BOOLEAN`, `NUMBER`, `STRING`, `ARRAY`, and `MAP`. This can be used to change how the value is read.
 
@@ -42,7 +40,7 @@ Note the difference between the property being null (the type is unknown), and t
 
 `ValueOutput.areTypesWritten` corresponds to `valueType`'s nullability, with true meaning that types will be present.
 
-## `Codec<T>`
+# `Codec<T>`
 
 Modeled after mojang's codec system.
 
@@ -56,11 +54,11 @@ There are also instance methods, such as `withCondition`, `optional`, `listOf`, 
 
 Note that all codec methods will return a new codec instance, as codecs are immutable.
 
-### Map Codecs
+## Map Codecs
 
 `MapCodec<T>` extends `Codec<T>`, and is used to define a codec that serializes a *static* map.
 
-### Reflection
+## Reflection
 
 A main point of this library is the codec reflection. Call `Codec.reflect` with a `Class<T>` (kotlin users can use the reified method), which will attempt to guess the codecs for each field. It is best to call this with a record class or a kotlin data class, as it calls a constructor rather than the typical approach of creating an uninitialized instance and setting fields.
 
@@ -75,9 +73,9 @@ Kotlin users get a nice overload taking `KProperty1`, and the `Codec` is checked
 
 If you don't want a value to be written, make it transient (Java: add the `transient` modifier, Kotlin: add the `@Transient` annotation).
 
-#### Examples
+### Examples
 
-##### Kotlin
+#### Kotlin
 ```kotlin
 data class ExampleObject(
     val exampleArray: List<Int>,
@@ -105,7 +103,7 @@ data class Example(
 }
 ```
 
-##### Java
+#### Java
 ```java
 public record ExampleObject(
     List<Integer> exampleArray,
